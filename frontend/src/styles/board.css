@@ -1,0 +1,79 @@
+.board {
+  flex: 1;
+  background: #050505;
+  color: #ffb400;
+  font-family: "Courier New", ui-monospace, Consolas, monospace;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 3px double #ffb400;
+  padding-bottom: 0.75rem;
+}
+
+.board-title {
+  font-size: clamp(1.1rem, 3vw, 1.9rem);
+  font-weight: bold;
+  letter-spacing: 0.06em;
+}
+
+.board-clock {
+  font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-message {
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  padding: 2rem 0;
+}
+
+.board-error {
+  color: #ff5a5a;
+}
+
+.board-warning {
+  color: #ffd873;
+  font-size: 0.9rem;
+}
+
+.board-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(1rem, 2.6vw, 1.5rem);
+  letter-spacing: 0.04em;
+}
+
+.board-table th {
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 0.65em;
+  color: #d99a00;
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid #4a3300;
+}
+
+.board-table td {
+  padding: 0.6rem;
+  border-bottom: 1px solid #241900;
+  font-weight: bold;
+}
+
+.board-table tr.cancelled td {
+  color: #ff5a5a;
+}
+
+.status-ok {
+  color: #58ff7a;
+}
+
+.status-bad {
+  color: #ff5a5a;
+}
