@@ -48,6 +48,22 @@
   font-size: 0.85rem;
 }
 
+.web-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.web-alert {
+  background: var(--alert-bg);
+  border: 1px solid var(--alert-border);
+  color: var(--alert-text);
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.9rem;
+}
+
 .web-card {
   background: var(--surface);
   border: 1px solid var(--border);

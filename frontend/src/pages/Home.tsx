@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { StationPicker } from "../components/StationPicker";
 import type { DesignVariant, DisplayMode, StationSummary } from "../api/types";
 
@@ -7,6 +7,7 @@ const MODES: { value: DisplayMode; label: string; description: string }[] = [
   { value: "platform", label: "Platform", description: "Next 3 trains from a single platform" },
   { value: "station", label: "Station", description: "Next 3 trains from all platforms" },
   { value: "route", label: "Route", description: "Next 3 trains between two stations" },
+  { value: "arrivals", label: "Arrivals", description: "Next 3 trains arriving at a station" },
 ];
 
 const DESIGNS: { value: DesignVariant; label: string; description: string }[] = [
@@ -34,7 +35,7 @@ export function Home() {
     if (mode === "platform" && station) {
       params.set("crs", station.crsCode);
       params.set("platform", platform.trim());
-    } else if (mode === "station" && station) {
+    } else if ((mode === "station" || mode === "arrivals") && station) {
       params.set("crs", station.crsCode);
     } else if (mode === "route" && fromStation && toStation) {
       params.set("from", fromStation.crsCode);
@@ -117,6 +118,10 @@ export function Home() {
           Show board
         </button>
       </form>
+
+      <p className="home-wall-link">
+        Want several boards on one screen? <Link to="/wall">Build a wall display →</Link>
+      </p>
     </div>
   );
 }

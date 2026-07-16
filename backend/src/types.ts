@@ -1,12 +1,15 @@
-export type BoardMode = "platform" | "station" | "route";
+export type BoardMode = "platform" | "station" | "route" | "arrivals";
 
 export interface BoardRow {
   std: string | null;
   etd: string | null;
+  sta: string | null;
   platform: string | null;
   operator: string | null;
-  destinationName: string;
+  destinationName: string | null;
   destinationCrs: string | null;
+  originName: string | null;
+  originCrs: string | null;
   eta: string | null;
   cancelled: boolean;
   serviceId: string | null;
@@ -19,6 +22,7 @@ export interface BoardResponse {
   platform?: string;
   rows: BoardRow[];
   warning?: string;
+  alerts?: string[];
 }
 
 export interface StationSummary {
@@ -47,11 +51,14 @@ export interface HuxleyService {
   origin?: HuxleyLocation[] | null;
 }
 
+export type HuxleyNrccMessage = string | { value?: string | null; xhtmlMessage?: string | null } | null;
+
 export interface HuxleyStationBoard {
   generatedAt: string;
   locationName: string;
   crs: string;
   trainServices?: HuxleyService[] | null;
+  nrccMessages?: HuxleyNrccMessage[] | null;
 }
 
 export interface HuxleyCallingPoint {

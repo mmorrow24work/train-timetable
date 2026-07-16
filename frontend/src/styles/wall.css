@@ -1,0 +1,94 @@
+.wall {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+.wall.wall-board {
+  background: #050505;
+}
+
+.wall-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1rem;
+  flex: 1;
+  padding: 1rem;
+  align-content: start;
+}
+
+.wall-tile {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.wall-board .wall-tile {
+  border-color: #4a3300;
+}
+
+.wall-tile .board {
+  padding: 1rem;
+  gap: 0.5rem;
+}
+
+.wall-tile .board-title {
+  font-size: 1rem;
+}
+
+.wall-tile .board-clock {
+  font-size: 1.1rem;
+}
+
+.wall-tile .board-table {
+  font-size: 0.85rem;
+}
+
+.wall-tile .web {
+  padding: 1rem;
+  max-width: none;
+}
+
+.wall-tile .web-header h1 {
+  font-size: 1.25rem;
+}
+
+.wall-tile .web-clock {
+  font-size: 1rem;
+}
+
+.wall-tile .web-destination {
+  font-size: 1rem;
+}
+
+.wall-tile .theme-toggle {
+  display: none;
+}
+
+.wall-board-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.wall-board-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.wall-board-list button {
+  border: none;
+  background: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 0.85rem;
+}

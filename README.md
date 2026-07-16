@@ -1,17 +1,29 @@
 # UK Train Timetable
 
-A self-hosted dashboard for live UK train departures, in three display modes and two
-visual designs. Not affiliated with National Rail or Network Rail.
+A self-hosted dashboard for live UK train departures, in four display modes (plus a
+multi-board wall display) and two visual designs. Not affiliated with National Rail or
+Network Rail.
 
 ## Modes
 
 - **Platform** — next 3 trains departing a single platform (e.g. Platform 1 at Coventry)
 - **Station** — next 3 trains departing a station across all platforms
 - **Route** — next 3 trains from one station to another (e.g. Coventry → Birmingham New Street)
+- **Arrivals** — next 3 trains arriving at a station, showing where each one started its journey
 
-Every mode shows the live clock, destination, latest estimated departure time, and
-estimated arrival time (at the train's destination, or at the requested "to" station in
-Route mode).
+Departure modes (platform/station/route) show the live clock, destination, latest
+estimated departure time, and estimated arrival time (at the train's destination, or at
+the requested "to" station in Route mode). Arrivals mode shows the live clock, origin
+station, scheduled arrival, and estimated arrival at this station.
+
+If a station has an active National Rail service alert (e.g. a signalling fault or
+planned disruption), it's shown as a banner above the board in any mode.
+
+### Wall display — multiple boards on one screen
+
+Beyond the single-board modes above, you can combine several boards (any mix of modes and
+stations) into one tiled display — handy for a wall-mounted screen showing, say, your home
+station and your work station together. Build one at `/wall`.
 
 ## Designs
 
@@ -60,6 +72,36 @@ destination station rather than the train's ultimate destination.
 ![Route mode, web dashboard, light mode](docs/screenshots/route-web-light.png)
 
 ![Route mode, web dashboard, dark mode](docs/screenshots/route-web-dark.png)
+
+### Arrivals mode — Coventry
+
+Next 3 trains arriving at a station, with their origin, scheduled arrival, and estimated
+arrival. This example also shows the service alert banner (a live National Rail
+disruption message for the station).
+
+![Arrivals mode, platform board design, with a service alert banner](docs/screenshots/arrivals-board.png)
+
+![Arrivals mode, web dashboard, light mode, with a service alert banner](docs/screenshots/arrivals-web-light.png)
+
+![Arrivals mode, web dashboard, dark mode](docs/screenshots/arrivals-web-dark.png)
+
+### Service alerts
+
+Any active National Rail alert for a station is shown as a banner above the board, in any
+mode and either design.
+
+![Service alert banner shown above a station board, web dashboard](docs/screenshots/alert-banner-web.png)
+
+### Wall display — multiple boards on one screen
+
+Setup page for adding boards to a wall, and the resulting tiled display combining a
+station board, a platform board, and a route board.
+
+![Wall display setup page](docs/screenshots/wall-setup.png)
+
+![Wall display combining several boards, web dashboard design](docs/screenshots/wall-view-web.png)
+
+![Wall display combining several boards, platform board design](docs/screenshots/wall-view-board.png)
 
 ### More examples — London Euston, Manchester, Westhoughton
 
@@ -188,3 +230,25 @@ unofficial community service with no uptime guarantee).
 Options were a Node.js/TypeScript backend with a React frontend, a Python (FastAPI)
 backend with a React frontend, or a custom stack.
 → **Answered: Node.js/TypeScript backend + React frontend**
+
+### Follow-up: additional modes
+
+After the initial build, the user asked:
+
+> in addition to station, route and platform, what other modes make sense?
+
+Claude suggested three additions that reuse the existing Huxley2 data:
+
+1. An **arrivals board** (mirrors the departures logic, using Huxley2's `/arrivals`
+   endpoint)
+2. A **multi-board wall display** tiling several boards on one screen, for an always-on
+   wall-mounted setup
+3. Surfacing **National Rail service alert messages** (already present in Huxley2's board
+   responses but previously unused)
+
+The user replied:
+
+> add all suggestions, update screenshots, readme.md, the create PR and merge it
+
+All three were implemented: Arrivals mode, the `/wall` multi-board display, and service
+alert banners shown above any board.
