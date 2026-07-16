@@ -20,6 +20,47 @@ Route mode).
 - **Web dashboard** — a friendlier card-based UI with automatic light/dark mode (follows
   your system preference, with a manual toggle)
 
+## Screenshots
+
+Illustrative examples using sample departure data for Coventry (COV) and Birmingham New
+Street (BHM) — actual times, platforms, and delays will reflect whatever Huxley2 returns
+live.
+
+### Home — pick your mode and design
+
+![Home screen](docs/screenshots/home.png)
+
+### Platform mode — Coventry, Platform 1
+
+Next 3 trains departing a single platform.
+
+![Platform mode, platform board design](docs/screenshots/platform-board.png)
+
+![Platform mode, web dashboard, light mode](docs/screenshots/platform-web-light.png)
+
+![Platform mode, web dashboard, dark mode](docs/screenshots/platform-web-dark.png)
+
+### Station mode — Coventry, all platforms
+
+Next 3 trains departing the station across any platform.
+
+![Station mode, platform board design](docs/screenshots/station-board.png)
+
+![Station mode, web dashboard, light mode](docs/screenshots/station-web-light.png)
+
+![Station mode, web dashboard, dark mode](docs/screenshots/station-web-dark.png)
+
+### Route mode — Coventry → Birmingham New Street
+
+Next 3 trains between two specific stations, with the estimated arrival resolved for the
+destination station rather than the train's ultimate destination.
+
+![Route mode, platform board design](docs/screenshots/route-board.png)
+
+![Route mode, web dashboard, light mode](docs/screenshots/route-web-light.png)
+
+![Route mode, web dashboard, dark mode](docs/screenshots/route-web-dark.png)
+
 ## Prerequisites
 
 - Windows with **WSL2** and **Docker Desktop** (with the WSL2 backend enabled), or any
