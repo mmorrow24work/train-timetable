@@ -75,3 +75,41 @@ Live departure data is provided by [Huxley2](https://github.com/jpsingleton/Huxl
 free community JSON proxy for National Rail's official Darwin/LDBWS real-time feed. The
 public demo instance comes with no uptime guarantee — if it's down, the app will show a
 "unable to reach live train data" message and keep retrying automatically.
+
+## Project brief
+
+This app was built by Claude from the following original request:
+
+> create an app that runs using docker under wsl2 - it should be able to retrieve live uk
+> train timetables and display them in 3 modes:
+>
+> 1) as a single train platform display e.g. platform 1 from Coventry - next 3 trains to
+> depart showing current time, destination, and latest estimated departure time and
+> estimated arrival time
+>
+> 2) as a single train station display e.g. all platforms from Coventry - next 3 trains to
+> depart showing current time, destination, and latest estimated departure time and
+> estimated arrival time
+>
+> 3) as a single train display e.g. from departing station to arrival station e.g.
+> Coventry to Birmingham New Street - next 3 trains to depart showing current time,
+> destination, and latest estimated departure time and estimated arrival time
+>
+> The app UI display should offer 2 designs:
+>
+> a) should reflect what passengers see on train platforms
+>
+> b) should have a user friendly light and dark mode web design
+
+Before implementing, Claude asked two clarifying questions:
+
+**Which live UK train data source should the app use?**
+Options were the official National Rail LDBWS feed via Rail Data Marketplace (requires
+registering for a free API key) or the Huxley2 public proxy (no signup required, but an
+unofficial community service with no uptime guarantee).
+→ **Answered: Huxley2 public proxy (no signup)**
+
+**Tech stack for the app?**
+Options were a Node.js/TypeScript backend with a React frontend, a Python (FastAPI)
+backend with a React frontend, or a custom stack.
+→ **Answered: Node.js/TypeScript backend + React frontend**
