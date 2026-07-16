@@ -1,5 +1,6 @@
 import { Router } from "express";
 import {
+  getArrivalsBoardResponse,
   getPlatformBoardResponse,
   getRouteBoardResponse,
   getStationBoardResponse,
@@ -49,7 +50,14 @@ boardRouter.get("/", async (req, res) => {
       );
     }
 
-    return res.status(400).json({ error: "mode must be one of: platform, station, route" });
+    if (mode === "arrivals") {
+      if (!isCrs(req.query.crs)) {
+        return res.status(400).json({ error: "crs must be a 3-letter station code" });
+      }
+      return res.json(await getArrivalsBoardResponse(req.query.crs.toUpperCase(), rows));
+    }
+
+    return res.status(400).json({ error: "mode must be one of: platform, station, route, arrivals" });
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unknown error";
     res.status(502).json({ error: `Unable to fetch live train data: ${message}` });

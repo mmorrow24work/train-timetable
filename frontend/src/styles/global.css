@@ -13,6 +13,9 @@
   --border: #e2e5ea;
   --success: #1a7f37;
   --danger: #c62828;
+  --alert-bg: #fff8e1;
+  --alert-border: #e8b64c;
+  --alert-text: #7a5200;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -25,6 +28,9 @@
     --border: #2a2e37;
     --success: #4bce6a;
     --danger: #ff6b6b;
+    --alert-bg: #332600;
+    --alert-border: #e8b64c;
+    --alert-text: #ffd873;
   }
 }
 
@@ -37,6 +43,9 @@
   --border: #2a2e37;
   --success: #4bce6a;
   --danger: #ff6b6b;
+  --alert-bg: #332600;
+  --alert-border: #e8b64c;
+  --alert-text: #ffd873;
 }
 
 html,
@@ -74,13 +83,13 @@ a {
   margin-bottom: 2rem;
 }
 
-.home-form fieldset {
+.home fieldset {
   border: none;
   padding: 0;
   margin: 0 0 2rem;
 }
 
-.home-form legend {
+.home legend {
   font-weight: 600;
   margin-bottom: 0.75rem;
   padding: 0;
@@ -201,6 +210,12 @@ a {
 .submit-button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.home-wall-link {
+  margin-top: 1.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
 }
 
 /* --- Display shell --- */

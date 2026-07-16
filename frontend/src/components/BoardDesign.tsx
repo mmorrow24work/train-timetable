@@ -14,14 +14,15 @@ function title(mode: DisplayMode, data: BoardResponse | null): string {
   if (mode === "route" && data.filterStation) {
     return `${data.station.name.toUpperCase()} → ${data.filterStation.name.toUpperCase()}`;
   }
+  if (mode === "arrivals") return `${data.station.name.toUpperCase()} — ARRIVALS`;
   return `${data.station.name.toUpperCase()} — ALL PLATFORMS`;
 }
 
-function etaHeading(): string {
-  return "EST ARRIVAL";
-}
-
 export function BoardDesign({ mode, data, error, loading }: Props) {
+  const isArrivals = mode === "arrivals";
+  const noDataLabel = isArrivals ? "NO ARRIVALS FOUND" : "NO DEPARTURES FOUND";
+  const loadingLabel = isArrivals ? "LOADING LIVE ARRIVALS..." : "LOADING LIVE DEPARTURES...";
+
   return (
     <div className="board">
       <div className="board-header">
@@ -29,31 +30,43 @@ export function BoardDesign({ mode, data, error, loading }: Props) {
         <Clock className="board-clock" />
       </div>
 
+      {data?.alerts && data.alerts.length > 0 && (
+        <div className="board-alerts">
+          {data.alerts.map((alert, i) => (
+            <div key={i} className="board-alert">
+              ⚠ {alert}
+            </div>
+          ))}
+        </div>
+      )}
+
       {error && <div className="board-message board-error">{error}</div>}
-      {!error && loading && !data && <div className="board-message">LOADING LIVE DEPARTURES...</div>}
+      {!error && loading && !data && <div className="board-message">{loadingLabel}</div>}
       {!error && data && data.rows.length === 0 && (
-        <div className="board-message">NO DEPARTURES FOUND{data.warning ? ` — ${data.warning}` : ""}</div>
+        <div className="board-message">{noDataLabel}{data.warning ? ` — ${data.warning}` : ""}</div>
       )}
 
       {!error && data && data.rows.length > 0 && (
         <table className="board-table">
           <thead>
             <tr>
-              <th>Destination</th>
+              <th>{isArrivals ? "Origin" : "Destination"}</th>
               {mode !== "platform" && <th>Plat</th>}
               <th>Sched</th>
               <th>Expected</th>
-              <th>{etaHeading()}</th>
+              {!isArrivals && <th>Est arrival</th>}
             </tr>
           </thead>
           <tbody>
             {data.rows.map((row, i) => (
               <tr key={row.serviceId ?? i} className={row.cancelled ? "cancelled" : ""}>
-                <td>{row.destinationName}</td>
+                <td>{isArrivals ? row.originName : row.destinationName}</td>
                 {mode !== "platform" && <td>{row.platform ?? "-"}</td>}
-                <td>{row.std ?? "-"}</td>
-                <td className={row.cancelled ? "status-bad" : "status-ok"}>{row.etd ?? "-"}</td>
-                <td>{row.eta ?? "-"}</td>
+                <td>{(isArrivals ? row.sta : row.std) ?? "-"}</td>
+                <td className={row.cancelled ? "status-bad" : "status-ok"}>
+                  {(isArrivals ? row.eta : row.etd) ?? "-"}
+                </td>
+                {!isArrivals && <td>{row.eta ?? "-"}</td>}
               </tr>
             ))}
           </tbody>

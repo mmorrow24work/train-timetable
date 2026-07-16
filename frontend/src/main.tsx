@@ -5,6 +5,7 @@ import App from "./App";
 import "./styles/global.css";
 import "./styles/board.css";
 import "./styles/web.css";
+import "./styles/wall.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

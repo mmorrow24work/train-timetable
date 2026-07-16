@@ -28,3 +28,7 @@ export function getFilteredBoard(
 export function getServiceDetails(serviceId: string): Promise<HuxleyServiceDetails> {
   return getJson<HuxleyServiceDetails>(`/service/${encodeURIComponent(serviceId)}`);
 }
+
+export function getArrivalsBoard(crs: string, numRows: number): Promise<HuxleyStationBoard> {
+  return getJson<HuxleyStationBoard>(`/arrivals/${encodeURIComponent(crs)}/${numRows}`);
+}

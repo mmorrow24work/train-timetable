@@ -29,6 +29,21 @@
   font-variant-numeric: tabular-nums;
 }
 
+.board-alerts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.board-alert {
+  background: #2a1400;
+  border: 1px solid #ffb400;
+  color: #ffd873;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
 .board-message {
   font-size: 1.2rem;
   letter-spacing: 0.05em;
