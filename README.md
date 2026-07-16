@@ -61,6 +61,40 @@ destination station rather than the train's ultimate destination.
 
 ![Route mode, web dashboard, dark mode](docs/screenshots/route-web-dark.png)
 
+### More examples — London Euston, Manchester, Westhoughton
+
+#### Platform mode — London Euston, Platform 1
+
+![Platform mode at London Euston, platform board design](docs/screenshots/platform-euston-board.png)
+
+![Platform mode at London Euston, web dashboard, light mode](docs/screenshots/platform-euston-web-light.png)
+
+![Platform mode at London Euston, web dashboard, dark mode](docs/screenshots/platform-euston-web-dark.png)
+
+#### Station mode — Manchester Piccadilly, all platforms
+
+![Station mode at Manchester Piccadilly, platform board design](docs/screenshots/station-manchester-board.png)
+
+![Station mode at Manchester Piccadilly, web dashboard, light mode](docs/screenshots/station-manchester-web-light.png)
+
+![Station mode at Manchester Piccadilly, web dashboard, dark mode](docs/screenshots/station-manchester-web-dark.png)
+
+#### Route mode — Westhoughton → Manchester Piccadilly
+
+![Route mode from Westhoughton to Manchester Piccadilly, platform board design](docs/screenshots/route-westhoughton-manchester-board.png)
+
+![Route mode from Westhoughton to Manchester Piccadilly, web dashboard, light mode](docs/screenshots/route-westhoughton-manchester-web-light.png)
+
+![Route mode from Westhoughton to Manchester Piccadilly, web dashboard, dark mode](docs/screenshots/route-westhoughton-manchester-web-dark.png)
+
+#### Route mode — Coventry → London Euston
+
+![Route mode from Coventry to London Euston, platform board design](docs/screenshots/route-coventry-euston-board.png)
+
+![Route mode from Coventry to London Euston, web dashboard, light mode](docs/screenshots/route-coventry-euston-web-light.png)
+
+![Route mode from Coventry to London Euston, web dashboard, dark mode](docs/screenshots/route-coventry-euston-web-dark.png)
+
 ## Prerequisites
 
 - Windows with **WSL2** and **Docker Desktop** (with the WSL2 backend enabled), or any
